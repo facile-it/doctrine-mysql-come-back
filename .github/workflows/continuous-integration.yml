@@ -32,7 +32,7 @@ jobs:
         dependencies:
           - "highest"
         composer-options: 
-          - "--prefer-dist"
+          - "--prefer-dist --no-blocking"
         job:
           - Tests
         include:
@@ -47,7 +47,6 @@ jobs:
             php-version: "8.1"
             mysql-version: "5.7"
             name: Lowest deps
-            composer-options: "--prefer-dist --no-blocking"
 
     steps:
       - name: "Checkout"
