@@ -31,8 +31,6 @@ jobs:
           - "8.0"
         dependencies:
           - "highest"
-        composer-options: 
-          - "--prefer-dist --no-blocking"
         job:
           - Tests
         include:
@@ -89,7 +87,7 @@ jobs:
         uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         with:
           dependency-versions: ${{ matrix.dependencies }}
-          composer-options: ${{ matrix.composer-options }}
+          composer-options: '--prefer-dist --no-blocking'
 
       - name: 'Wait for MySQL to be ready'
         run: 'make wait-mysql'
@@ -143,7 +141,7 @@ jobs:
         uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
         with:
           dependency-versions: highest
-          composer-options: --prefer-dist
+          composer-options: '--prefer-dist --no-blocking'
 
       - name: ${{ matrix.commandName }}
         env:
